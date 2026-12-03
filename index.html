@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>JMartCheckPrice v2.0 — Official Download</title>
+<meta name="theme-color" content="#056839" />
+<style>
+  :root {
+    --brand: #056839;
+    --brand-mid: #0b8a4d;
+    --brand-deep: #034827;
+    --brand-tint: #ebf5ef;
+    --brand-line: #b7dcc6;
+    --bg: #eef7f1;
+    --surface: #ffffff;
+    --ink: #111c16;
+    --ink-2: #4b5d53;
+    --ink-3: #7d8f85;
+    --line: #dcebe2;
+    --amber-tint: #fff8eb;
+    --amber-line: #fde0a8;
+    --amber-ink: #92400e;
+    --shadow: 0 10px 28px rgba(5, 104, 57, 0.10);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans Thai", "Noto Sans Lao", "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* HERO HEADER */
+  .hero {
+    background: linear-gradient(145deg, #179b5c 0%, #056839 55%, #034424 100%);
+    color: #fff;
+    padding: 16px 18px 66px;
+    border-radius: 0 0 34px 34px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(5, 104, 57, 0.24);
+  }
+  .hero::before {
+    content: "";
+    position: absolute; top: -60px; right: -40px;
+    width: 210px; height: 210px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(94,234,212,0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 480px; margin: 0 auto; position: relative; z-index: 2;
+  }
+  .top-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 18px;
+  }
+  .official-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 11px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.2px;
+  }
+  .official-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #5eead4;
+    box-shadow: 0 0 0 3px rgba(94,234,212,0.28);
+  }
+  .lang-switch {
+    display: inline-flex; background: rgba(0,0,0,0.22);
+    padding: 3px; border-radius: 10px; gap: 2px;
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+  .lang-btn {
+    border: none; background: transparent; color: rgba(255,255,255,0.82);
+    font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 7px;
+    cursor: pointer; font-family: inherit; transition: all 0.16s;
+  }
+  .lang-btn.active { background: #fff; color: var(--brand-deep); }
+
+  .hero-main {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .hero-copy { flex: 1; min-width: 0; }
+  .app-name {
+    font-size: 25px; font-weight: 900; letter-spacing: -0.4px; line-height: 1.15;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+  }
+  .ver-badge {
+    font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+    background: rgba(94,234,212,0.22); border: 1px solid rgba(94,234,212,0.45);
+    color: #ecfeff;
+  }
+  .app-sub {
+    margin-top: 6px; font-size: 13px; color: rgba(255,255,255,0.88); line-height: 1.45;
+  }
+
+  /* SCANNER BOT ANIMATION */
+  .bot-stage {
+    width: 102px; height: 102px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .jbot-rig { transform-origin: 60px 66px; animation: jbotFloat 3.1s ease-in-out infinite; }
+  .jbot-shadow { transform-origin: 60px 112px; animation: jbotShadow 3.1s ease-in-out infinite; }
+  .jbot-beam { transform-origin: 60px 17px; animation: jbotBeam 2.6s ease-in-out infinite; }
+  .jbot-arm-l { transform-origin: 28px 66px; animation: jbotWave 3.4s ease-in-out infinite; }
+  .jbot-check-holo { transform-origin: 103px 49px; animation: jbotCheck 1.8s ease-in-out infinite; }
+  @keyframes jbotFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes jbotShadow { 0%,100% { transform: scaleX(1); opacity: 0.25; } 50% { transform: scaleX(0.84); opacity: 0.14; } }
+  @keyframes jbotBeam { 0%,100% { opacity: 0.35; transform: rotate(-5deg); } 50% { opacity: 0.85; transform: rotate(6deg); } }
+  @keyframes jbotWave { 0%,72%,100% { transform: rotate(0deg); } 80% { transform: rotate(22deg); } 88% { transform: rotate(-6deg); } 94% { transform: rotate(16deg); } }
+  @keyframes jbotCheck { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.07); } }
+
+  /* MAIN CONTAINER */
+  .wrap {
+    max-width: 480px; margin: -44px auto 0; padding: 0 16px 36px;
+    position: relative; z-index: 3;
+  }
+
+  /* DOWNLOAD CARD */
+  .card {
+    background: var(--surface); border-radius: 22px;
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+    padding: 18px 16px; margin-bottom: 14px;
+  }
+  .meta-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-bottom: 16px;
+  }
+  .meta-pill {
+    background: #f6fbf8; border: 1px solid var(--line);
+    border-radius: 14px; padding: 8px 6px; text-align: center;
+  }
+  .meta-val { font-size: 13.5px; font-weight: 900; color: var(--brand-deep); }
+  .meta-lbl { font-size: 10.5px; font-weight: 700; color: var(--ink-3); margin-top: 1px; }
+
+  .dl-btn {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 15px 18px; border-radius: 16px;
+    background: linear-gradient(135deg, #0d9452 0%, var(--brand) 100%);
+    color: #fff; text-decoration: none;
+    font-size: 16px; font-weight: 900; letter-spacing: -0.1px;
+    box-shadow: 0 8px 22px rgba(5, 104, 57, 0.30);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .dl-btn:active { transform: scale(0.97); }
+  .dl-btn::after {
+    content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
+    background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.28) 50%, transparent 100%);
+    transform: skewX(-18deg); pointer-events: none;
+    animation: btnSheen 3.8s ease-in-out infinite;
+  }
+  @keyframes btnSheen { 0%, 68% { left: -120%; } 100% { left: 165%; } }
+
+  .dl-sub {
+    margin-top: 10px; text-align: center; font-size: 12px; color: var(--ink-3);
+  }
+  .dl-sub a {
+    color: var(--brand); font-weight: 800; text-decoration: underline;
+  }
+  .dl-status {
+    display: none; margin-top: 12px; padding: 10px 12px; border-radius: 12px;
+    background: var(--brand-tint); border: 1px solid var(--brand-line);
+    color: var(--brand-deep); font-size: 12.5px; font-weight: 700; text-align: center;
+  }
+  .dl-status.show { display: block; }
+
+  /* SECTION HEADERS */
+  .sec-title {
+    font-size: 14.5px; font-weight: 900; color: var(--ink);
+    display: flex; align-items: center; gap: 7px; margin: 0 0 12px;
+  }
+
+  /* INSTALL STEPS */
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+  .step {
+    display: flex; gap: 11px; align-items: flex-start;
+    background: #f8fcfa; border: 1px solid var(--line);
+    border-radius: 14px; padding: 11px 12px;
+  }
+  .step-num {
+    width: 26px; height: 26px; border-radius: 9px; flex-shrink: 0;
+    background: var(--brand); color: #fff;
+    font-size: 13px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-h { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+  .step-p { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+
+  .warn-note {
+    margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+    background: var(--amber-tint); border: 1px solid var(--amber-line);
+    color: var(--amber-ink); font-size: 12px; line-height: 1.45;
+  }
+
+  /* FEATURES GRID */
+  .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .feat {
+    background: #f8fcfa; border: 1px solid var(--line);
+    border-radius: 14px; padding: 11px;
+  }
+  .feat-ico {
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--brand-tint); color: var(--brand);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 7px;
+  }
+  .feat-h { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+  .feat-p { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.38; }
+
+  .footer {
+    text-align: center; font-size: 11.5px; color: var(--ink-3);
+    margin-top: 8px; line-height: 1.65;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="top-bar">
+      <div class="official-pill">
+        <span class="official-dot"></span>
+        <span data-i18n="official_tag">Official Staff Portal</span>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-th" onclick="setLang('th')">TH</button>
+        <button class="lang-btn" id="btn-la" onclick="setLang('la')">LA</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+
+    <div class="hero-main">
+      <div class="hero-copy">
+        <div class="app-name">
+          JMartCheckPrice
+          <span class="ver-badge">v2.0</span>
+        </div>
+        <div class="app-sub" data-i18n="hero_sub">แอปตรวจเช็กป้ายราคาสำหรับพนักงานและเครื่อง PDA สแกนไว แม่นยำ ครบ 3 ภาษา</div>
+      </div>
+
+      <!-- TECH CHIBI PDA SCANNER BOT SVG -->
+      <div class="bot-stage" aria-hidden="true">
+        <svg width="100" height="100" viewBox="0 0 120 120" style="overflow:visible;">
+          <defs>
+            <linearGradient id="pBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="70%" stop-color="#f3f8f5"/>
+              <stop offset="100%" stop-color="#dce7e1"/>
+            </linearGradient>
+            <linearGradient id="pTrim" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#047857"/>
+            </linearGradient>
+            <linearGradient id="pVisor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0f221b"/>
+              <stop offset="100%" stop-color="#081410"/>
+            </linearGradient>
+            <linearGradient id="pBeam" x1="0" y1="1" x2="0.8" y2="0">
+              <stop offset="0%" stop-color="#5eead4" stop-opacity="0.75"/>
+              <stop offset="55%" stop-color="#34d399" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <ellipse class="jbot-shadow" cx="60" cy="112" rx="22" ry="4.5" fill="#022c19"/>
+          <g class="jbot-rig">
+            <polygon class="jbot-beam" points="58,17 65,17 104,-4 46,-6" fill="url(#pBeam)"/>
+            <path d="M44 96h11v6.5c0 3-2.4 5-5.5 5s-5.5-2-5.5-5V96z" fill="url(#pBody)"/>
+            <path d="M44.5 103.5c1.5 2.6 8.5 2.6 10 0v1c-1.5 2.8-8.5 2.8-10 0v-1z" fill="#10b981"/>
+            <path d="M65 96h11v6.5c0 3-2.4 5-5.5 5s-5.5-2-5.5-5V96z" fill="url(#pBody)"/>
+            <path d="M65.5 103.5c1.5 2.6 8.5 2.6 10 0v1c-1.5 2.8-8.5 2.8-10 0v-1z" fill="#10b981"/>
+            <path d="M31 86c-5.5 1.8-6 8.5 0.5 9.8" fill="none" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round"/>
+            <g class="jbot-arm-l">
+              <circle cx="28.5" cy="66" r="4.2" fill="#334155"/>
+              <rect x="17.5" y="62" width="10.5" height="19" rx="5.2" fill="url(#pBody)" transform="rotate(16 23 71)"/>
+              <rect x="18.5" y="73" width="8.5" height="3" rx="1.5" fill="#10b981" transform="rotate(16 23 71)"/>
+            </g>
+            <g>
+              <circle cx="91.5" cy="65" r="4.2" fill="#334155"/>
+              <path d="M92 65c6 0 11-2.5 13-8" fill="none" stroke="url(#pBody)" stroke-width="8.5" stroke-linecap="round"/>
+              <circle cx="105" cy="57" r="4.4" fill="#ffffff" stroke="#10b981" stroke-width="1.6"/>
+            </g>
+            <rect x="26.5" y="21" width="67" height="78" rx="25" fill="url(#pTrim)"/>
+            <rect x="23.5" y="41" width="4.8" height="14" rx="2.4" fill="#047857"/>
+            <rect x="29.5" y="22.5" width="61" height="75.5" rx="23" fill="url(#pBody)" stroke="rgba(255,255,255,0.8)" stroke-width="1.4"/>
+            <path d="M33.5 72v4.5c0 11 9.5 18.5 26.5 18.5s26.5-7.5 26.5-18.5V72" fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round"/>
+            <g>
+              <rect x="45.5" y="10" width="29" height="15.5" rx="7" fill="url(#pBody)"/>
+              <rect x="49.5" y="12.5" width="21" height="10.5" rx="4.2" fill="url(#pTrim)"/>
+              <rect x="52.8" y="14.5" width="14.4" height="6.5" rx="2.4" fill="#091a13"/>
+              <circle cx="60" cy="17.7" r="2.6" fill="#34d399"/>
+              <circle cx="60" cy="17.7" r="1.1" fill="#ecfeff"/>
+            </g>
+            <path d="M36.5 34.5c0-4.2 3.4-7.2 7.8-7.2h5.2c2.8 0 4.6 2.6 10.5 2.6s7.7-2.6 10.5-2.6h5.2c4.4 0 7.8 3 7.8 7.2v22c0 6.2-5 11-11.2 11H47.7c-6.2 0-11.2-4.8-11.2-11v-22z" fill="url(#pVisor)"/>
+            <path d="M43 51q5.5-8 11 0" fill="none" stroke="#5eead4" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M66 51q5.5-8 11 0" fill="none" stroke="#5eead4" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M53.5 58.5q6.5 6.5 13 0" fill="none" stroke="#5eead4" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="60" cy="80.5" r="7.4" fill="#f8fafc" stroke="#5eead4" stroke-width="2.2"/>
+            <rect x="55.5" y="91.2" width="9" height="1.9" rx="0.95" fill="#94a3b8"/>
+            <g class="jbot-check-holo">
+              <path d="M97 49.5l5 5.2 10.5-11.5" fill="none" stroke="#34d399" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.32"/>
+              <path d="M97 49.5l5 5.2 10.5-11.5" fill="none" stroke="#5eead4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- PRIMARY DOWNLOAD CARD -->
+  <section class="card">
+    <div class="meta-row">
+      <div class="meta-pill">
+        <div class="meta-val">v2.0.0</div>
+        <div class="meta-lbl" data-i18n="meta_ver">เวอร์ชัน</div>
+      </div>
+      <div class="meta-pill">
+        <div class="meta-val">1.25 MB</div>
+        <div class="meta-lbl" data-i18n="meta_size">ขนาดไฟล์</div>
+      </div>
+      <div class="meta-pill">
+        <div class="meta-val">Android / PDA</div>
+        <div class="meta-lbl" data-i18n="meta_os">รองรับ</div>
+      </div>
+    </div>
+
+    <a class="dl-btn" id="btnDownload"
+       href="https://drive.google.com/uc?export=download&id=1zoxTBZyrk4PADGIV82eyNmo7CHN0ORAQ"
+       onclick="onDownloadClick()">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span data-i18n="btn_download">ดาวน์โหลด APK (1.25 MB)</span>
+    </a>
+
+    <div class="dl-status" id="dlStatus" data-i18n="dl_started">
+      กำลังเริ่มดาวน์โหลดไฟล์ JMartCheckPrice-v2.0.apk... กรุณารอสักครู่แล้วกดติดตั้ง
+    </div>
+
+    <div class="dl-sub">
+      <span data-i18n="fallback_prefix">หากดาวน์โหลดไม่เริ่มอัตโนมัติ</span>
+      <a href="https://drive.google.com/file/d/1zoxTBZyrk4PADGIV82eyNmo7CHN0ORAQ/view?usp=sharing" target="_blank" rel="noopener" data-i18n="fallback_link">กดลิงก์สำรองที่นี่</a>
+    </div>
+  </section>
+
+  <!-- 3-STEP INSTALL GUIDE -->
+  <section class="card">
+    <h2 class="sec-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <span data-i18n="guide_title">วิธีติดตั้งง่ายๆ ใน 3 ขั้นตอน</span>
+    </h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-h" data-i18n="s1_h">กดปุ่ม "ดาวน์โหลด APK" ด้านบน</div>
+          <div class="step-p" data-i18n="s1_p">หากเบราว์เซอร์เตือนว่า "ไฟล์อาจเป็นอันตราย" ให้กด <b>ดาวน์โหลดต่อไป (Download anyway)</b></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-h" data-i18n="s2_h">เปิดไฟล์ที่ดาวน์โหลดเสร็จแล้ว</div>
+          <div class="step-p" data-i18n="s2_p">แตะไฟล์ <b>JMartCheckPrice-v2.0.apk</b> จากแถบแจ้งเตือนหรือโฟลเดอร์ Downloads</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-h" data-i18n="s3_h">กด "ติดตั้ง (Install)"</div>
+          <div class="step-p" data-i18n="s3_p">เฉพาะครั้งแรก Android จะถามสิทธิ์ <b>อนุญาตให้ติดตั้งจากแหล่งนี้</b> ให้กดเปิด 1 ครั้ง แล้วติดตั้งได้เลย</div>
+        </div>
+      </div>
+    </div>
+    <div class="warn-note" data-i18n="upgrade_note">
+      💡 <b>มีเวอร์ชันเก่าอยู่แล้ว?</b> สามารถกดติดตั้งทับได้ทันทีโดยไม่ต้องลบแอปเก่า ข้อมูลสาขาและการตั้งค่าจะยังอยู่ครบ
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section class="card">
+    <h2 class="sec-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
+      <span data-i18n="feat_title">ความสามารถหลักใน v2.0</span>
+    </h2>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+            <line x1="7" y1="8" x2="7" y2="16"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/>
+          </svg>
+        </div>
+        <div class="feat-h" data-i18n="f1_h">โหมด PDA & กล้อง</div>
+        <div class="feat-p" data-i18n="f1_p">รองรับทั้งยิงเลเซอร์ PDA รัวๆ และสแกนกล้องมือถือ</div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+        </div>
+        <div class="feat-h" data-i18n="f2_h">ครบ 3 โหมดตรวจ</div>
+        <div class="feat-p" data-i18n="f2_p">ป้ายปกติ โปรโมชัน และป้ายเหลือง Markdown 27 หลัก</div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <div class="feat-h" data-i18n="f3_h">Smart Cache ไวมาก</div>
+        <div class="feat-p" data-i18n="f3_p">เก็บข้อมูลสาขาในเครื่อง สแกนไว ประหยัดเน็ต</div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <div class="feat-h" data-i18n="f4_h">แชร์สรุป & PDF</div>
+        <div class="feat-p" data-i18n="f4_p">บันทึกรายการป้ายผิด ปริ้น A4 PDF หรือแชร์เข้ากลุ่มได้ทันที</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div><strong>JMartCheckPrice v2.0</strong> &bull; Official Distribution Portal</div>
+    <div>Created by Mr. Santisouk Laxaiphone</div>
+  </footer>
+</main>
+
+<script>
+const TXT = {
+  th: {
+    official_tag: "Official Staff Portal",
+    hero_sub: "แอปตรวจเช็กป้ายราคาสำหรับพนักงานและเครื่อง PDA สแกนไว แม่นยำ ครบ 3 ภาษา",
+    meta_ver: "เวอร์ชัน",
+    meta_size: "ขนาดไฟล์",
+    meta_os: "รองรับ",
+    btn_download: "ดาวน์โหลด APK (1.25 MB)",
+    dl_started: "กำลังเริ่มดาวน์โหลดไฟล์ JMartCheckPrice-v2.0.apk... กรุณารอสักครู่แล้วกดติดตั้ง",
+    fallback_prefix: "หากดาวน์โหลดไม่เริ่มอัตโนมัติ",
+    fallback_link: "กดลิงก์สำรองที่นี่",
+    guide_title: "วิธีติดตั้งง่ายๆ ใน 3 ขั้นตอน",
+    s1_h: "กดปุ่ม \"ดาวน์โหลด APK\" ด้านบน",
+    s1_p: "หากเบราว์เซอร์เตือนว่า \"ไฟล์อาจเป็นอันตราย\" ให้กด <b>ดาวน์โหลดต่อไป (Download anyway)</b>",
+    s2_h: "เปิดไฟล์ที่ดาวน์โหลดเสร็จแล้ว",
+    s2_p: "แตะไฟล์ <b>JMartCheckPrice-v2.0.apk</b> จากแถบแจ้งเตือนหรือโฟลเดอร์ Downloads",
+    s3_h: "กด \"ติดตั้ง (Install)\"",
+    s3_p: "เฉพาะครั้งแรก Android จะถามสิทธิ์ <b>อนุญาตให้ติดตั้งจากแหล่งนี้</b> ให้กดเปิด 1 ครั้ง แล้วติดตั้งได้เลย",
+    upgrade_note: "💡 <b>มีเวอร์ชันเก่าอยู่แล้ว?</b> สามารถกดติดตั้งทับได้ทันทีโดยไม่ต้องลบแอปเก่า ข้อมูลสาขาและการตั้งค่าจะยังอยู่ครบ",
+    feat_title: "ความสามารถหลักใน v2.0",
+    f1_h: "โหมด PDA & กล้อง",
+    f1_p: "รองรับทั้งยิงเลเซอร์ PDA รัวๆ และสแกนกล้องมือถือ",
+    f2_h: "ครบ 3 โหมดตรวจ",
+    f2_p: "ป้ายปกติ โปรโมชัน และป้ายเหลือง Markdown 27 หลัก",
+    f3_h: "Smart Cache ไวมาก",
+    f3_p: "เก็บข้อมูลสาขาในเครื่อง สแกนไว ประหยัดเน็ต",
+    f4_h: "แชร์สรุป & PDF",
+    f4_p: "บันทึกรายการป้ายผิด ปริ้น A4 PDF หรือแชร์เข้ากลุ่มได้ทันที"
+  },
+  la: {
+    official_tag: "Official Staff Portal",
+    hero_sub: "ແອັບກວດສອບປ້າຍລາຄາສຳລັບພະນັກງານ ແລະ ເຄື່ອງ PDA ສະແກນໄວ ແມ່ນຍຳ ຄົບ 3 ພາສາ",
+    meta_ver: "ເວີຊັນ",
+    meta_size: "ຂະໜາດໄຟລ໌",
+    meta_os: "ຮອງຮັບ",
+    btn_download: "ດາວໂຫຼດ APK (1.25 MB)",
+    dl_started: "ກຳລັງເລີ່ມດາວໂຫຼດໄຟລ໌ JMartCheckPrice-v2.0.apk... ກະລຸນາລໍຖ້າແລ້ວກົດຕິດຕັ້ງ",
+    fallback_prefix: "ຖ້າການດາວໂຫຼດບໍ່ເລີ່ມອັດຕະໂນມັດ",
+    fallback_link: "ກົດລິ້ງສຳຮອງທີ່ນີ້",
+    guide_title: "ວິທີຕິດຕັ້ງງ່າຍໆ ໃນ 3 ຂັ້ນຕອນ",
+    s1_h: "ກົດປຸ່ມ \"ດາວໂຫຼດ APK\" ດ້ານເທິງ",
+    s1_p: "ຖ້າ Chrome ເຕືອນວ່າ \"ໄຟລ໌ອາດເປັນອັນຕະລາຍ\" ໃຫ້ກົດ <b>ດາວໂຫຼດຕໍ່ໄປ (Download anyway)</b>",
+    s2_h: "ເປີດໄຟລ໌ທີ່ດາວໂຫຼດສຳເລັດແລ້ວ",
+    s2_p: "ແຕະໄຟລ໌ <b>JMartCheckPrice-v2.0.apk</b> ຈາກແຖບແຈ້ງເຕືອນ ຫຼື ໂຟນເດີ Downloads",
+    s3_h: "ກົດ \"ຕິດຕັ້ງ (Install)\"",
+    s3_p: "ສະເພາະຄັ້ງທຳອິດ Android ຈະຖາມສິດ <b>ອະນຸຍາດໃຫ້ຕິດຕັ້ງຈາກແຫຼ່ງນີ້</b> ໃຫ້ກົດເປີດ 1 ຄັ້ງ ແລ້ວຕິດຕັ້ງໄດ້ເລີຍ",
+    upgrade_note: "💡 <b>ມີເວີຊັນເກົ່າຢູ່ແລ້ວ?</b> ສາມາດກົດຕິດຕັ້ງທັບໄດ້ທັນທີ ໂດຍບໍ່ຕ້ອງລົບແອັບເກົ່າ ຂໍ້ມູນສາຂາຈະຍັງຢູ່ຄົບ",
+    feat_title: "ຄວາມສາມາດຫຼັກໃນ v2.0",
+    f1_h: "ໂໝດ PDA & ກ້ອງ",
+    f1_p: "ຮອງຮັບທັງຍິງເລເຊີ PDA ລົວໆ ແລະ ສະແກນກ້ອງມືຖື",
+    f2_h: "ຄົບ 3 ໂໝດກວດ",
+    f2_p: "ປ້າຍປົກກະຕິ, ໂປຣໂມຊັນ ແລະ ປ້າຍເຫຼືອງ Markdown 27 ຫຼັກ",
+    f3_h: "Smart Cache ໄວຫຼາຍ",
+    f3_p: "ເກັບຂໍ້ມູນສາຂາໃນເຄື່ອງ ສະແກນໄວ ປະຢັດເນັດ",
+    f4_h: "ແຊຣ໌ສະຫຼຸບ & PDF",
+    f4_p: "ບັນທຶກລາຍການປ້າຍຜິດ ພິມ A4 PDF ຫຼື ແຊຣ໌ເຂົ້າກຸ່ມໄດ້ທັນທີ"
+  },
+  en: {
+    official_tag: "Official Staff Portal",
+    hero_sub: "Fast & accurate shelf price audit app for store staff and Android PDA scanners.",
+    meta_ver: "Version",
+    meta_size: "File Size",
+    meta_os: "Platform",
+    btn_download: "Download APK (1.25 MB)",
+    dl_started: "Downloading JMartCheckPrice-v2.0.apk... Tap the file once finished to install.",
+    fallback_prefix: "If download does not start automatically,",
+    fallback_link: "use the mirror link here",
+    guide_title: "Easy 3-Step Installation",
+    s1_h: "Tap \"Download APK\" above",
+    s1_p: "If Chrome shows \"File might be harmful\", tap <b>Download anyway</b>.",
+    s2_h: "Open the downloaded file",
+    s2_p: "Tap <b>JMartCheckPrice-v2.0.apk</b> from your notification bar or Downloads folder.",
+    s3_h: "Tap \"Install\"",
+    s3_p: "First time only: allow <b>Install unknown apps</b> for Chrome, then tap Install.",
+    upgrade_note: "💡 <b>Already have an older version?</b> Install directly over it — your branch and settings stay intact.",
+    feat_title: "Key Highlights in v2.0",
+    f1_h: "PDA Laser & Camera",
+    f1_p: "Built for rapid hardware PDA scanning and phone cameras.",
+    f2_h: "3 Audit Modes",
+    f2_p: "Regular tags, Promotions, and 27-digit Yellow Markdown tags.",
+    f3_h: "Smart Offline Cache",
+    f3_p: "Local branch cache for instant checks and low data usage.",
+    f4_h: "PDF & Quick Share",
+    f4_p: "Save wrong tags, export A4 PDF reports, or share to chat."
+  }
+};
+
+function setLang(lang) {
+  const dict = TXT[lang] || TXT.th;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k]) el.innerHTML = dict[k];
+  });
+  ["th", "la", "en"].forEach(l => {
+    const b = document.getElementById("btn-" + l);
+    if (b) b.classList.toggle("active", l === lang);
+  });
+}
+
+function onDownloadClick() {
+  document.getElementById("dlStatus").classList.add("show");
+}
+</script>
+</body>
+</html>
